@@ -21,6 +21,47 @@
   --color-tag-fg: #f3f5fe;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Bar (/bar): warm palette of its own, separate from the main site */
+  --color-bar-bg: #15110e;
+  --color-bar-panel: #1b1612;
+  --color-bar-card: #1f1915;
+  --color-bar-card-off: #19140f;
+  --color-bar-raised: #211a15;
+  --color-bar-chip: #2b231d;
+  --color-bar-input: #120e0b;
+  --color-bar-head: #1a1512;
+  --color-bar-line: #2e2620;
+  --color-bar-border: #3a2f27;
+  --color-bar-border-strong: #4a3d33;
+  --color-bar-border-hover: #6b5848;
+  --color-bar-dot: #43372d;
+  --color-bar-fg: #f2eae0;
+  --color-bar-fg-soft: #e4d9cb;
+  --color-bar-fg-muted: #c9bbaa;
+  --color-bar-fg-quiet: #d9ccbd;
+  --color-bar-fg-dim: #b5a797;
+  --color-bar-fg-faint: #8c7d6e;
+  --color-bar-kicker: #c9a57e;
+  --color-bar-accent: #e5a65a;
+  --color-bar-accent-hover: #f0b672;
+  --color-bar-accent-light: #f2c48d;
+  --color-bar-on-accent: #1a120b;
+  --color-bar-alert: #f6be97;
+  --color-bar-alert-bg: #40251a;
+  --color-bar-off-bg: #2a1a13;
+  --color-bar-danger: #8a4a33;
+  --color-bar-danger-strong: #8a3b22;
+  --color-bar-on-danger: #fff3ea;
+  --color-bar-ok-bg: #1e2a1c;
+  --color-bar-ok-border: #4f7a47;
+  --color-bar-ok-fg: #dcefd5;
+  --color-bar-ok-badge: #bfe3b4;
+}
+
+/* inline: the DM Serif variable only exists inside the /bar layout, not on :root */
+@theme inline {
+  --font-display: var(--font-dm-serif), Georgia, serif;
 }
 
 @layer base {
@@ -59,6 +100,19 @@
 
   button {
     font: inherit;
+  }
+
+  /* Keeps overscroll and the area under the sticky order bar in the bar's colour */
+  body:has(.bar) {
+    background: var(--color-bar-bg);
+  }
+
+  .bar :focus-visible {
+    outline-color: var(--color-bar-accent);
+  }
+
+  .bar ::selection {
+    background: rgba(229, 166, 90, 0.3);
   }
 }
 

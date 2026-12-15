@@ -17,6 +17,7 @@ Node pela `.nvmrc` (v22).
 - `app/page.js` só renderiza `components/Site.js`, que é client component e guarda o idioma (`en` padrão, `pt`).
 - `lib/content.js`: todo o texto do site (bilíngue), skills e jornada. Mudança de conteúdo é aqui, nunca hardcoded no componente; mantenha `pt` e `en` sempre em paridade.
 - `components/`: um componente por seção (`Hero`, `Skills`, `Journey`, `Contact`...). `Reveal` faz a animação de entrada e depende da classe `js`, então sem JS o conteúdo aparece normal.
+- `app/bar`, `components/bar`, `lib/bar`: cardápio de drinks (`/bar` público, `/bar/admin` com senha). Os dados vêm de uma planilha Google via Apps Script (`apps-script/bar/`, com o README de publicação); sem `BAR_SCRIPT_URL`, o dev usa uma cópia em memória. Paleta própria nos tokens `bar-*`.
 - `public/caged/`: página estática escondida (`/caged`), servida pelo rewrite em `next.config.mjs`, com CSS próprio. Não usa React nem Tailwind.
 
 ## Convenções
