@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { COPOS, DESTILADOS } from '@/lib/bar/model';
+import { COPOS, DESTILADOS, POTENCIAS } from '@/lib/bar/model';
 import { btn, cx, display, input, label } from './ui';
 
 const blankRow = () => ({
@@ -15,7 +15,7 @@ export const blankDrink = () => ({
   id: null,
   nome: '',
   destilado: 'Rum',
-  copo: 'Copo alto',
+  copo: 'Highball',
   potencia: 2,
   guarnicao: '',
   perfil: '',
@@ -153,8 +153,12 @@ const DrinkForm = ({
           <span className={label} id="f-pot-l">
             Potência alcoólica
           </span>
-          <div role="group" aria-labelledby="f-pot-l" className="flex gap-2">
-            {[1, 2, 3, 4, 5].map((n) => {
+          <div
+            role="group"
+            aria-labelledby="f-pot-l"
+            className="flex flex-wrap gap-2"
+          >
+            {POTENCIAS.map((n) => {
               const on = Number(f.potencia) === n;
               return (
                 <button

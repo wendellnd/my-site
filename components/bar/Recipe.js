@@ -1,4 +1,4 @@
-import { hasItem, missing } from '@/lib/bar/model';
+import { hasItem, missing, potLabel } from '@/lib/bar/model';
 import { Dots, badge, btn, cx, display, kicker, label } from './ui';
 
 const Fact = ({ title, children }) => (
@@ -92,8 +92,8 @@ const Recipe = ({ drink, stock, prev, next, onOpen, onBack, onEdit }) => {
           <Fact title="Copo">{drink.copo || '—'}</Fact>
           <Fact title="Guarnição">{drink.guarnicao || 'Sem guarnição'}</Fact>
           <Fact title="Potência alcoólica">
-            {drink.potencia}/5
-            <Dots value={drink.potencia} />
+            {potLabel(drink.potencia)}
+            {drink.potencia > 0 && <Dots value={drink.potencia} />}
           </Fact>
         </div>
 

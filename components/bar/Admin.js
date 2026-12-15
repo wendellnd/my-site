@@ -12,6 +12,7 @@ import {
   missing,
   norm,
   plural,
+  potLabel,
 } from '@/lib/bar/model';
 import DrinkForm, { blankDrink } from './DrinkForm';
 import Recipe from './Recipe';
@@ -260,7 +261,7 @@ const DrinksTab = ({
                   </th>
                   <td>{d.destilado}</td>
                   <td>{d.copo}</td>
-                  <td>{d.potencia}/5</td>
+                  <td>{potLabel(d.potencia)}</td>
                   <td>
                     <div className="flex flex-wrap gap-1.5">
                       {!d.ativo && <span className={badge(false)}>Oculto</span>}

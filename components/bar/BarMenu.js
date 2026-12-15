@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import {
   DESTILADOS,
+  POTENCIAS,
   byName,
   cap,
   hasItem,
@@ -10,6 +11,7 @@ import {
   norm,
   perfTags,
   plural,
+  potLabel,
 } from '@/lib/bar/model';
 import {
   BarHeader,
@@ -114,8 +116,14 @@ const DrinkCard = ({ drink, stock, qty, onToggle }) => {
       </span>
       <span className="mt-auto flex items-center justify-between gap-3 border-t border-bar-line pt-3 text-[0.8125rem] text-bar-fg-dim">
         <span className="flex items-center gap-2">
-          <span>Potência {drink.potencia}/5</span>
-          <Dots value={drink.potencia} />
+          {drink.potencia > 0 ? (
+            <>
+              <span>Potência {drink.potencia}/5</span>
+              <Dots value={drink.potencia} />
+            </>
+          ) : (
+            <span>Sem álcool</span>
+          )}
         </span>
         <span>{drink.copo}</span>
       </span>
@@ -257,7 +265,7 @@ const BarView = ({ drinks, stock, sel, onToggle, onReview, onClearSel }) => {
                 ))}
               </FilterRow>
               <FilterRow title="Potência">
-                {[1, 2, 3, 4, 5].map((n) => (
+                {POTENCIAS.map((n) => (
                   <button
                     key={n}
                     type="button"
@@ -265,7 +273,7 @@ const BarView = ({ drinks, stock, sel, onToggle, onReview, onClearSel }) => {
                     aria-pressed={fPot.includes(n)}
                     onClick={() => setFPot((a) => toggleIn(a, n))}
                   >
-                    {n}/5
+                    {potLabel(n)}
                   </button>
                 ))}
               </FilterRow>
