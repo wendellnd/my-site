@@ -89,14 +89,13 @@ const DrinkCard = ({ drink, stock, qty, onToggle }) => {
           {qty ? (qty > 1 ? `${qty}× no pedido` : 'No pedido') : 'Selecionar'}
         </span>
       </span>
-      {off ? (
+      {drink.perfil && (
+        <span className="text-sm text-bar-fg-muted">{drink.perfil}</span>
+      )}
+      {off && (
         <span className="text-[0.8125rem] font-medium text-bar-alert">
           Falta: {miss.join(', ')}
         </span>
-      ) : (
-        drink.perfil && (
-          <span className="text-sm text-bar-fg-muted">{drink.perfil}</span>
-        )
       )}
       <span className="flex flex-wrap gap-1.5">
         {ings.map((i) => (
