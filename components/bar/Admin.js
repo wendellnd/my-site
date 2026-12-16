@@ -145,7 +145,7 @@ const StockTab = ({ data, items, q, editCats, onToggleEditCats, setStock }) => {
                       aria-pressed={on}
                       onClick={() => setStock([entry(it, { disponivel: !on })])}
                       className={cx(
-                        'flex min-h-14 cursor-pointer flex-col justify-center gap-0.5 rounded-xl border px-3.5 py-2 text-left text-[0.9375rem] font-medium',
+                        'flex min-h-14 flex-1 cursor-pointer flex-col justify-between gap-0.5 rounded-xl border px-3.5 py-2 text-left text-[0.9375rem] font-medium',
                         on
                           ? 'border-bar-ok-border bg-bar-ok-bg text-bar-ok-fg'
                           : 'border-dashed border-bar-danger bg-bar-off-bg text-bar-alert'
@@ -203,9 +203,35 @@ const StockTab = ({ data, items, q, editCats, onToggleEditCats, setStock }) => {
   );
 };
 
+// Lower rank sorts first: available, then missing an ingredient, then hidden.
+const statusRank = (d, stock) =>
+  !d.ativo ? 2 : missing(d, stock).length ? 1 : 0;
+
+const COLUMNS = [
+  { key: 'nome', label: 'Drink', width: 'w-[22%]' },
+  { key: 'destilado', label: 'Destilado', width: 'w-[12%]' },
+  { key: 'copo', label: 'Copo', width: 'w-[12%]' },
+  { key: 'potencia', label: 'Potência', width: 'w-[9%]' },
+  { key: 'status', label: 'Status', width: 'w-[15%]' },
+];
+
+const compareBy = (key, stock) => {
+  if (key === 'potencia') return (a, b) => a.potencia - b.potencia;
+  if (key === 'status')
+    return (a, b) => statusRank(a, stock) - statusRank(b, stock);
+  return (a, b) => a[key].localeCompare(b[key], 'pt-BR');
+};
+
+const sortDrinks = (list, { key, dir }, stock) => {
+  const cmp = compareBy(key, stock);
+  return [...list].sort((a, b) => cmp(a, b) * dir || byName(a, b));
+};
+
 const DrinksTab = ({
   rows,
   stock,
+  sort,
+  onSort,
   pendingDel,
   busy,
   onView,
@@ -219,21 +245,40 @@ const DrinksTab = ({
         <table className="w-full min-w-[56rem] border-separate border-spacing-0 text-sm [&_td]:border-b [&_td]:border-bar-line [&_td]:px-3.5 [&_td]:py-3 [&_th]:border-b [&_th]:border-bar-line [&_th]:px-3.5 [&_th]:py-3 [&_th]:text-left [&_tbody_tr:last-child>*]:border-b-0">
           <thead>
             <tr className="[&>th]:bg-bar-head [&>th]:text-xs [&>th]:font-medium [&>th]:tracking-[0.08em] [&>th]:text-bar-fg-dim [&>th]:uppercase">
-              <th scope="col" className="w-[22%]">
-                Drink
-              </th>
-              <th scope="col" className="w-[12%]">
-                Destilado
-              </th>
-              <th scope="col" className="w-[12%]">
-                Copo
-              </th>
-              <th scope="col" className="w-[9%]">
-                Potência
-              </th>
-              <th scope="col" className="w-[15%]">
-                Status
-              </th>
+              {COLUMNS.map((c) => {
+                const on = sort.key === c.key;
+                return (
+                  <th
+                    key={c.key}
+                    scope="col"
+                    className={c.width}
+                    aria-sort={
+                      on
+                        ? sort.dir === 1
+                          ? 'ascending'
+                          : 'descending'
+                        : undefined
+                    }
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onSort(c.key)}
+                      className={cx(
+                        'inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-xs font-medium tracking-[0.08em] uppercase hover:text-bar-fg',
+                        on ? 'text-bar-fg' : 'text-bar-fg-dim'
+                      )}
+                    >
+                      {c.label}
+                      <span
+                        aria-hidden="true"
+                        className={on ? 'text-bar-accent' : 'opacity-40'}
+                      >
+                        {on ? (sort.dir === 1 ? '↑' : '↓') : '↕'}
+                      </span>
+                    </button>
+                  </th>
+                );
+              })}
               <th scope="col" className="w-[30%]">
                 Ações
               </th>
@@ -324,6 +369,7 @@ const Admin = ({ initialData }) => {
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState('');
   const [error, setError] = useState('');
+  const [sort, setSort] = useState({ key: 'status', dir: 1 });
   const inFlight = useRef(0);
 
   const { drinks, stock } = data;
@@ -429,8 +475,8 @@ const Admin = ({ initialData }) => {
   };
 
   const nq = norm(q);
-  const rows = drinks
-    .filter(
+  const rows = sortDrinks(
+    drinks.filter(
       (d) =>
         !nq ||
         norm(
@@ -442,8 +488,10 @@ const Admin = ({ initialData }) => {
             ...d.ingredientes.map((i) => `${i.ingrediente} ${i.item}`),
           ].join(' ')
         ).includes(nq)
-    )
-    .sort(byName);
+    ),
+    sort,
+    stock
+  );
 
   const active = drinks.filter((d) => d.ativo);
   const nAvail = active.filter((d) => !missing(d, stock).length).length;
@@ -451,7 +499,9 @@ const Admin = ({ initialData }) => {
   let prev = null;
   let next = null;
   if (viewing) {
-    const list = rows.includes(viewDrink) ? rows : [...drinks].sort(byName);
+    const list = rows.includes(viewDrink)
+      ? rows
+      : sortDrinks(drinks, sort, stock);
     const pos = list.indexOf(viewDrink);
     prev = list[(pos - 1 + list.length) % list.length];
     next = list[(pos + 1) % list.length];
@@ -612,6 +662,13 @@ const Admin = ({ initialData }) => {
           <DrinksTab
             rows={rows}
             stock={stock}
+            sort={sort}
+            onSort={(key) =>
+              setSort((cur) => ({
+                key,
+                dir: cur.key === key ? -cur.dir : 1,
+              }))
+            }
             pendingDel={pendingDel}
             busy={busy}
             onView={(id) => reset({ tab: 'drk', viewId: id })}
