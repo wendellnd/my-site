@@ -13,6 +13,7 @@ import {
   plural,
   potLabel,
 } from '@/lib/bar/model';
+import DrinkThumb from './DrinkThumb';
 import {
   BarHeader,
   Dots,
@@ -45,21 +46,25 @@ const DrinkCard = ({ drink, stock, qty, onToggle }) => {
     });
   }
 
+  const status = qty
+    ? qty > 1
+      ? `${qty}× no pedido`
+      : 'No pedido'
+    : 'Selecionar';
+
   return (
-    <button
-      type="button"
-      aria-pressed={qty > 0}
-      onClick={onToggle}
+    <div
       className={cx(
-        'flex w-full cursor-pointer flex-col items-stretch gap-3.5 rounded-[0.875rem] border p-5 text-left text-bar-fg transition-colors hover:border-bar-border-hover',
+        'relative flex w-full flex-col items-stretch gap-3.5 rounded-[0.875rem] border p-5 text-left text-bar-fg transition-colors hover:border-bar-border-hover',
         off ? 'border-dashed bg-bar-card-off' : 'bg-bar-card',
         qty > 0
           ? 'border-solid border-bar-accent shadow-[inset_0_0_0_1px_var(--color-bar-accent)] hover:border-bar-accent'
           : 'border-bar-border'
       )}
     >
-      <span className="flex items-start justify-between gap-3">
-        <span className="flex min-w-0 flex-col gap-1">
+      <div className="flex items-start gap-3">
+        <DrinkThumb key={drink.imagem} src={drink.imagem} nome={drink.nome} />
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span
             className={cx(
               'text-xs tracking-[0.12em] uppercase',
@@ -77,26 +82,31 @@ const DrinkCard = ({ drink, stock, qty, onToggle }) => {
           >
             {drink.nome}
           </span>
+          {drink.perfil && (
+            <span className="mt-1 text-sm text-bar-fg-muted">
+              {drink.perfil}
+            </span>
+          )}
         </span>
-        <span
+        <button
+          type="button"
+          aria-pressed={qty > 0}
+          aria-label={`${status}: ${drink.nome}`}
+          onClick={onToggle}
           className={cx(
-            'shrink-0 rounded-full border px-3 py-1.5 text-[0.8125rem] font-medium whitespace-nowrap',
+            'shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[0.8125rem] font-medium whitespace-nowrap after:absolute after:inset-0 after:rounded-[0.875rem]',
             qty
               ? 'border-bar-accent bg-bar-accent text-bar-on-accent'
               : 'border-bar-border-strong text-bar-fg-soft'
           )}
         >
-          {qty ? (qty > 1 ? `${qty}× no pedido` : 'No pedido') : 'Selecionar'}
-        </span>
-      </span>
-      {off ? (
+          {status}
+        </button>
+      </div>
+      {off && (
         <span className="text-[0.8125rem] font-medium text-bar-alert">
           Falta: {miss.join(', ')}
         </span>
-      ) : (
-        drink.perfil && (
-          <span className="text-sm text-bar-fg-muted">{drink.perfil}</span>
-        )
       )}
       <span className="flex flex-wrap gap-1.5">
         {ings.map((i) => (
@@ -127,7 +137,7 @@ const DrinkCard = ({ drink, stock, qty, onToggle }) => {
         </span>
         <span>{drink.copo}</span>
       </span>
-    </button>
+    </div>
   );
 };
 
