@@ -43,5 +43,5 @@ Depois de editar o `Code.gs`, publique em **Implantar > Gerenciar implantações
 - Editar a planilha à mão funciona: o bar reflete em até 30 s, e o admin lê sem cache.
 - Cada drink tem `id` próprio. Os ingredientes apontam para ele por `drink_id`, na ordem da coluna `ordem`.
 - `ativo` FALSE esconde o drink do bar sem apagá-lo.
-- `imagem` é um link (https) para uma foto do drink. Ela só aparece no admin, como referência; o bar não recebe o link. Precisa ser o endereço da imagem em si: link de compartilhamento do Google Drive ou do Google Fotos abre uma página, não a foto.
+- `imagem` é um link (https) para uma foto do drink. Ela aparece no admin e nos cards do bar, então o link é público. Precisa ser o endereço da imagem em si: link de compartilhamento do Google Drive ou do Google Fotos abre uma página, não a foto.
 - Um `item` que não está na aba `estoque` conta como disponível. Ele ganha uma linha na primeira vez que você o marca no admin, com a categoria deduzida pelo nome.

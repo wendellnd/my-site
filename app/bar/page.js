@@ -23,13 +23,7 @@ const BarPage = async () => {
   }
 
   return (
-    <BarMenu
-      // The image is an admin-only reference, so it never reaches the public page.
-      drinks={data.drinks
-        .filter((d) => d.ativo)
-        .map(({ imagem: _imagem, ...d }) => d)}
-      stock={data.stock}
-    />
+    <BarMenu drinks={data.drinks.filter((d) => d.ativo)} stock={data.stock} />
   );
 };
 
