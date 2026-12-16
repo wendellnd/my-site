@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { COPOS, DESTILADOS, POTENCIAS } from '@/lib/bar/model';
+import DrinkImage from './DrinkImage';
 import { btn, cx, display, input, label } from './ui';
 
 const blankRow = () => ({
@@ -21,6 +22,7 @@ export const blankDrink = () => ({
   perfil: '',
   preparo: '',
   ativo: true,
+  imagem: '',
   ingredientes: [blankRow(), blankRow()],
 });
 
@@ -304,6 +306,31 @@ const DrinkForm = ({
           onChange={fld('preparo')}
         />
       </Field>
+
+      <div className="flex flex-col gap-2.5">
+        <Field id="f-img" title="Imagem (link)">
+          <input
+            id="f-img"
+            className={input}
+            type="url"
+            inputMode="url"
+            placeholder="https://..."
+            value={f.imagem ?? ''}
+            onChange={fld('imagem')}
+          />
+        </Field>
+        <span className="text-[0.8125rem] text-bar-fg-dim">
+          Só aparece aqui no admin, como referência. Não vai para o bar.
+        </span>
+        {/^https?:\/\/\S+$/.test(f.imagem ?? '') && (
+          <DrinkImage
+            key={f.imagem}
+            src={f.imagem}
+            alt={`Prévia da imagem de ${f.nome || 'drink'}`}
+            className="max-h-56"
+          />
+        )}
+      </div>
 
       <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.9375rem] text-bar-fg">
         <input

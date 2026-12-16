@@ -8,7 +8,7 @@
  */
 
 var HEADERS = {
-  drinks: ['id', 'nome', 'destilado', 'copo', 'potencia', 'guarnicao', 'perfil', 'preparo', 'ativo'],
+  drinks: ['id', 'nome', 'destilado', 'copo', 'potencia', 'guarnicao', 'perfil', 'preparo', 'ativo', 'imagem'],
   ingredientes: ['drink_id', 'ordem', 'medida', 'ingrediente', 'item', 'opcional'],
   estoque: ['item', 'categoria', 'disponivel'],
 };

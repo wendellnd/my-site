@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { isAdmin } from '@/lib/bar/session';
-import { BAR_TAG, BadRequest, getData, mutate } from '@/lib/bar/store';
+import {
+  BAR_TAG,
+  BadRequest,
+  SheetMismatch,
+  getData,
+  mutate,
+} from '@/lib/bar/store';
 
 const fail = (err) => {
   if (err instanceof BadRequest)
     return NextResponse.json({ error: err.message }, { status: 400 });
+  if (err instanceof SheetMismatch)
+    return NextResponse.json({ error: err.message }, { status: 409 });
   console.error('[bar/admin]', err);
   return NextResponse.json(
     { error: 'Não foi possível falar com a planilha. Tente de novo.' },
