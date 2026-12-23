@@ -14,7 +14,7 @@
     "type": "git",
     "url": "git+https://github.com/wendellnd/my-site.git"
   },
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/wendellnd/my-site/issues"
   },
