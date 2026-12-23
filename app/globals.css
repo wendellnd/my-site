@@ -216,6 +216,61 @@
     opacity: 1;
   }
 
+  /* Bar (/bar). Plain CSS animations, not transitions: they run on mount, so a
+     card that shows up after a filter change or the order bar appearing get
+     them without any state to track. */
+  .bar-pop {
+    animation: bar-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes bar-pop {
+    40% {
+      transform: scale(1.08);
+    }
+  }
+
+  .bar-drop {
+    animation: bar-drop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes bar-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  .bar-slide-up {
+    animation: bar-slide-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes bar-slide-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  .bar-zoom {
+    animation: bar-zoom 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bar-zoom::backdrop {
+    animation: bar-fade 0.25s ease both;
+  }
+
+  @keyframes bar-zoom {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes bar-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* Trailing hairline next to a group label */
   .rule-trail {
     background: linear-gradient(
@@ -246,5 +301,13 @@
   .js .photo[data-loaded] {
     opacity: 1;
     transition: none;
+  }
+
+  .bar-pop,
+  .bar-drop,
+  .bar-slide-up,
+  .bar-zoom,
+  .bar-zoom::backdrop {
+    animation: none;
   }
 }
