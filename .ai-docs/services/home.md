@@ -42,7 +42,7 @@ Não recebe dado de ninguém nem guarda nada. Todo o texto, as skills e a jornad
 ## Limitações
 
 - Idioma não fica salvo nem segue o idioma do navegador.
-- Os textos de "Sobre" continuam fixos: frases como "cursando" ou "hoje trabalho" não acompanham as datas da jornada.
+- Os textos de "Sobre" continuam fixos: frases como "formado" ou "hoje trabalho" não acompanham as datas da jornada.
 - O currículo em PDF é um arquivo separado; atualizar a página não atualiza o PDF.
 
 ## Como se conecta
