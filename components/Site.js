@@ -10,9 +10,9 @@ import Journey from './Journey';
 import Contact from './Contact';
 import { getContent } from '@/lib/content';
 
-const Site = () => {
+const Site = ({ now }) => {
   const [lang, setLang] = useState('en');
-  const { t, skills, groups } = getContent(lang);
+  const { t, skills, groups } = getContent(lang, new Date(now));
 
   useEffect(() => {
     document.documentElement.lang = lang;
