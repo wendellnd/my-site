@@ -16,7 +16,7 @@ const PhotoDialog = ({ src, nome, onClose }) => {
       aria-label={`Foto de ${nome}`}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-auto max-h-[92dvh] max-w-[92vw] overflow-hidden rounded-2xl border border-bar-border bg-bar-panel p-0 text-bar-fg backdrop:bg-black/80"
+      className="bar-zoom m-auto max-h-[92dvh] max-w-[92vw] overflow-hidden rounded-2xl border border-bar-border bg-bar-panel p-0 text-bar-fg backdrop:bg-black/80"
     >
       <div className="flex flex-col">
         {/* eslint-disable-next-line @next/next/no-img-element */}

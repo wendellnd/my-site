@@ -13,6 +13,7 @@ import {
   plural,
   potLabel,
 } from '@/lib/bar/model';
+import Reveal from '@/components/Reveal';
 import DrinkThumb from './DrinkThumb';
 import {
   BarHeader,
@@ -55,7 +56,7 @@ const DrinkCard = ({ drink, stock, qty, onToggle }) => {
   return (
     <div
       className={cx(
-        'relative flex w-full flex-col items-stretch gap-3.5 rounded-[0.875rem] border p-5 text-left text-bar-fg transition-colors hover:border-bar-border-hover',
+        'relative flex w-full flex-col items-stretch gap-3.5 rounded-[0.875rem] border p-5 text-left text-bar-fg transition-[border-color,box-shadow] duration-200 hover:border-bar-border-hover',
         off ? 'border-dashed bg-bar-card-off' : 'bg-bar-card',
         qty > 0
           ? 'border-solid border-bar-accent shadow-[inset_0_0_0_1px_var(--color-bar-accent)] hover:border-bar-accent'
@@ -95,8 +96,9 @@ const DrinkCard = ({ drink, stock, qty, onToggle }) => {
           onClick={onToggle}
           className={cx(
             'shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[0.8125rem] font-medium whitespace-nowrap after:absolute after:inset-0 after:rounded-[0.875rem]',
+            'transition-colors duration-200',
             qty
-              ? 'border-bar-accent bg-bar-accent text-bar-on-accent'
+              ? 'bar-pop border-bar-accent bg-bar-accent text-bar-on-accent'
               : 'border-bar-border-strong text-bar-fg-soft'
           )}
         >
@@ -207,14 +209,15 @@ const BarView = ({ drinks, stock, sel, onToggle, onReview, onClearSel }) => {
     .map((d) => (sel[d.id] > 1 ? `${sel[d.id]}× ${d.nome}` : d.nome))
     .join(', ');
 
-  const card = (d) => (
-    <DrinkCard
-      key={d.id}
-      drink={d}
-      stock={stock}
-      qty={sel[d.id] ?? 0}
-      onToggle={() => onToggle(d.id)}
-    />
+  const card = (d, i) => (
+    <Reveal key={d.id} delay={(i % 3) * 60} className="flex">
+      <DrinkCard
+        drink={d}
+        stock={stock}
+        qty={sel[d.id] ?? 0}
+        onToggle={() => onToggle(d.id)}
+      />
+    </Reveal>
   );
 
   return (
@@ -259,7 +262,7 @@ const BarView = ({ drinks, stock, sel, onToggle, onReview, onClearSel }) => {
           {showFilt && (
             <div
               id="painel-filtros"
-              className="flex flex-col gap-[1.125rem] rounded-2xl border border-bar-line bg-bar-panel p-[1.375rem]"
+              className="bar-drop flex flex-col gap-[1.125rem] rounded-2xl border border-bar-line bg-bar-panel p-[1.375rem]"
             >
               <FilterRow title="Destilado">
                 {destPresent.map((x) => (
@@ -372,7 +375,7 @@ const BarView = ({ drinks, stock, sel, onToggle, onReview, onClearSel }) => {
       </main>
 
       {selCount > 0 && (
-        <div className="sticky bottom-0 border-t border-bar-border bg-bar-bg pb-[env(safe-area-inset-bottom)] shadow-[0_-0.75rem_2rem_rgba(0,0,0,0.45)]">
+        <div className="bar-slide-up sticky bottom-0 border-t border-bar-border bg-bar-bg pb-[env(safe-area-inset-bottom)] shadow-[0_-0.75rem_2rem_rgba(0,0,0,0.45)]">
           <div className="mx-auto flex max-w-[73.75rem] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="font-semibold">
@@ -454,7 +457,7 @@ const OrderView = ({
   };
 
   return (
-    <main className="mx-auto flex max-w-[47.5rem] flex-col gap-7 px-4 pt-10 pb-20 sm:px-6">
+    <main className="rise mx-auto flex max-w-[47.5rem] flex-col gap-7 px-4 pt-10 pb-20 sm:px-6">
       <div className="flex flex-col gap-1.5">
         <h2 className={cx(display, 'm-0 text-[2.125rem]')}>Seu pedido</h2>
         <p className="m-0 text-bar-fg-dim">
@@ -509,7 +512,9 @@ const OrderView = ({
                     className="min-w-6 text-center font-semibold"
                     aria-live="polite"
                   >
-                    {qty}
+                    <span key={qty} className="bar-pop inline-block">
+                      {qty}
+                    </span>
                   </span>
                   <button
                     type="button"
